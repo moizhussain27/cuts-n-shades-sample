@@ -7,6 +7,7 @@
 <meta name="description" content="Hair, bridal makeup, skin, nails and lashes by Marium Panjwani in Bahadurabad, Karachi. Book on WhatsApp.">
 <!-- Sample site: keeps it out of Google. Remove this line when the salon approves it and it goes live. -->
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -53,7 +54,7 @@ html:not(.laid) .sl img{width:100%}
 .copy h1 b{display:block;font-weight:400;white-space:nowrap;font-size:1.12em;padding-bottom:.16em}
 .js .copy h1 b.snap{animation:snap .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes snap{from{clip-path:polygon(0 0,0 0,0 120%,0 120%);transform:translateX(-.25em)}to{clip-path:polygon(0 0,110% 0,104% 120%,0 120%);transform:none}}
-.copy p{font-size:19px;max-width:32ch}
+.copy p{font-size:clamp(18px,1.15vw,28px);max-width:min(32ch,29vw)}
 /* opening: the scissors cut the cover, then it parts */
 .cover{display:none;position:absolute;inset:0;z-index:5;pointer-events:none}
 .js .cover{display:block}
@@ -176,7 +177,8 @@ textarea{min-height:76px;padding-top:10px;resize:vertical}
 .find .btn{background:var(--yellow);color:#000}
 .find .btn:hover{background:#fff}
 .find dl{display:grid;gap:0;margin-top:36px}
-.find dl div{display:grid;grid-template-columns:120px 1fr;padding:13px 0}
+.find dl div{display:grid;grid-template-columns:120px 1fr;padding:3px 0;align-items:baseline}
+.find dd{padding:9px 0}.find dd a{display:inline-block;padding:9px 0;margin:-9px 0}
 .find dt{color:#bdbdbd}
 .find dd{font-weight:600;overflow-wrap:anywhere}
 .find footer{grid-column:1/-1;font-size:15px;color:#bdbdbd}
@@ -189,7 +191,7 @@ header nav{display:none}
 .fan{width:100%;height:54%}
 .copy{width:auto;right:16px;bottom:22px;gap:12px}
 .copy h1{font-size:min(14.2vw,8vh)}
-.copy p{font-size:16px}
+.copy p{font-size:16px;max-width:32ch}
 .half .big{font-size:17.8vw}
 .deck{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 .pics{min-height:0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
@@ -215,7 +217,41 @@ html:not(.js) .pics{height:420px}
 .snip{display:none}
 .find dl div{grid-template-columns:100px 1fr}
 }
+@media(max-width:820px){
+.js .deck,.js .railbox{min-height:0}
+.sname{margin:.08em 0 0;padding-bottom:.17em;min-height:0;font-size:12.6vw;flex-flow:row nowrap;justify-content:start;gap:.22em}
+.row h3{padding-bottom:.14em}
+.row:nth-child(3) img{height:clamp(300px,62vw,480px);max-width:480px}
+}
 @media(max-width:820px) and (max-height:780px){.fan{height:44%}}
+@media(max-width:820px) and (max-height:700px){.hero{min-height:500px}.fan{height:40%}.copy{bottom:16px;gap:8px}}
+@media(max-width:820px) and (max-height:600px) and (orientation:portrait){.hero{min-height:440px}.fan{height:37%}.copy h1{font-size:min(13vw,7.4vh)}.copy .btn{min-height:48px}}
+@media(max-width:359px){.find dl div{grid-template-columns:86px 1fr}.find dt,.find dd{font-size:16px}}
+/* phone turned sideways */
+@media(max-height:560px) and (orientation:landscape){
+:root{--bar:52px;--note:36px}
+header img{width:62px;height:62px}header>a:first-child{padding:6px 8px 6px 10px}
+.sample{font-size:13px}
+.hero{min-height:250px}
+.fan{width:60%;height:100%}
+.copy{width:40%;right:auto;bottom:12px;gap:6px}
+.copy h1{font-size:min(6vw,11vh)}
+.copy p{font-size:14px;line-height:1.35;max-width:29vw}
+.copy .btn{min-height:44px;font-size:16px}
+.half .big{font-size:min(17.5vw,33vh)}
+.js .deck,.js .railbox{min-height:0}
+.deck{grid-template-columns:minmax(0,38vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.pics{min-height:0;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+.side{padding:12px 16px 12px 0;gap:4px}
+.side .lead{font-size:14px;line-height:1.3;max-width:none;margin:0}
+.sname{order:0;margin:0;padding-bottom:.17em;min-height:0;font-size:min(7.4vw,17vh);flex-flow:row wrap;gap:0 .25em;justify-content:start}
+.side .go{font-size:16px;padding:4px 0}
+.chart{border-top-width:8px;padding:6px 12px 8px}
+.chart legend{margin-bottom:2px;font-size:15px}
+.chart label{font-size:13px}.tuft{height:36px}
+.rail h2{font-size:52vh}
+.say{gap:12px}.say .big{font-size:34px}.say p{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -285,7 +321,7 @@ html:not(.js) .pics{height:420px}
 <section class="book-s" id="book"><h2>Cut here</h2>
 <form class="coupon" id="form">
 <div class="fields">
-<label>Your name<input name="name" autocomplete="name" required maxlength="60"></label>
+<label>Your name<input pattern=".*\S.*" title="Please write your name" name="name" autocomplete="name" required maxlength="60"></label>
 <label>What for?<select name="service" required><option value="">Choose one</option><option>Hair</option><option>Bridal</option><option>Party makeup</option><option>Skin</option><option>Nails</option><option>Lashes</option><option>Body</option><option>Something else</option></select></label>
 <label>Date<input type="date" name="date" required></label>
 <label>Time<select name="time"><option>Any time</option><option>11 AM to 2 PM</option><option>2 PM to 5 PM</option><option>5 PM to 9 PM</option></select></label>
